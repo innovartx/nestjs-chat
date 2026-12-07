@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Root workspace (VitePress, repo tooling)
+  # One entry for the whole pnpm workspace: per-directory entries leave pnpm-lock.yaml stale.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -9,52 +9,6 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - dependencies
-    groups:
-      dev-dependencies:
-        dependency-type: development
-        update-types:
-          - minor
-          - patch
-    ignore:
-      # Critical runtime deps — major bumps require manual migration PRs
-      - dependency-name: '@nestjs/*'
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@prisma/*'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'prisma'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'socket.io'
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@socket.io/*'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'bullmq'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'ioredis'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'class-validator'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'class-transformer'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'rxjs'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'reflect-metadata'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'uuid'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'pg'
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@types/node'
-        versions: ['>=24']
-
-  - package-ecosystem: npm
-    directory: /packages/sdk
-    schedule:
-      interval: weekly
-      day: monday
-    open-pull-requests-limit: 10
-    labels:
-      - dependencies
-      - sdk
     groups:
       nestjs:
         patterns:
@@ -75,6 +29,7 @@ updates:
           - minor
           - patch
     ignore:
+      # Critical deps: major bumps require manual migration PRs
       - dependency-name: '@nestjs/*'
         update-types: ['version-update:semver-major']
       - dependency-name: '@prisma/*'
@@ -101,28 +56,7 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: 'pg'
         update-types: ['version-update:semver-major']
-      - dependency-name: '@types/node'
-        versions: ['>=24']
-
-  - package-ecosystem: npm
-    directory: /apps/example
-    schedule:
-      interval: weekly
-      day: monday
-    open-pull-requests-limit: 5
-    labels:
-      - dependencies
-      - example
-    ignore:
-      - dependency-name: '@nestjs/*'
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@prisma/*'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'prisma'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'class-validator'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'class-transformer'
+      - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
       - dependency-name: '@types/node'
         versions: ['>=24']
