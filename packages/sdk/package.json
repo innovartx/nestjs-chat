@@ -81,7 +81,7 @@
     "ioredis": "^5.11.1",
     "nest-winston": "^2.0.0",
     "pg": "^8.23.0",
-    "socket.io": "^4.8.0",
+    "socket.io": "^4.8.4",
     "uuid": "^11.1.1",
     "winston": "^3.19.0"
   },
